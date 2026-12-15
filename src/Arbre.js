@@ -1,32 +1,70 @@
 export default class Arbre {
-  // 1. Les champs privés, déclarés en haut de la classe
-  #nom;
-  #hauteur;
-  #hauteurMax;
-  #feuilles;
-  #feuillesMax;
-  #couleurFeuilles; 
-  #racines;
-  #fruit; 
-  #branches;
-  #saison;
+    // 1. Les champs privés, déclarés en haut de la classe
+    #nom;
+    #hauteur;
+    #hauteurMax;
+    #feuilles;
+    #feuillesMax;
+    #couleurFeuilles; 
+    #racines;
+    #fruit; 
+    #branches;
+    #saison;
 
-  // 2. Une donnée partagée par TOUS les arbres
-  static SAISONS = ["Printemps", "Eté", "Automne", "Hiver"];
+    // 2. Une donnée partagée par TOUS les arbres
+    static SAISONS = ["Printemps", "Eté", "Automne", "Hiver"];
 
-  // 3. Le constructeur, appelé à chaque « new Arbre(...) », il comprend les paramètres par défaut
-  constructor(nom, hauteur = 1, couleurFeuilles = "", feuilles = 1, racines = "", fruit = "", branches = 0, hauteurMax = 100, feuillesMax = 500, saison = "Printemps") {   
-  
-  // 4. On range chaque paramètre dans son champ privé    this.#nom = nom;
-    this.#hauteur = hauteur;
-    this.#hauteurMax = hauteurMax;
-    this.#feuilles = feuilles;
-    this.#feuillesMax = feuillesMax;
-    this.#couleurFeuilles = couleurFeuilles;
-    this.#racines = racines;
-    this.#fruit = fruit;
-    this.#branches = branches;
-    this.#saison = saison;
+    // 3. Le constructeur, appelé à chaque « new Arbre(...) », il comprend les paramètres par défaut
+    constructor(nom = "", hauteur = 1, couleurFeuilles = "", feuilles = 1, racines = "", fruit = "", branches = 0, hauteurMax = 100, feuillesMax = 500, saison = "Printemps") {   
 
-  }
+        // 4. On range chaque paramètre dans son champ privé    
+        this.#nom = nom;
+        this.#hauteur = hauteur;
+        this.#hauteurMax = hauteurMax;
+        this.#feuilles = feuilles;
+        this.#feuillesMax = feuillesMax;
+        this.#couleurFeuilles = couleurFeuilles;
+        this.#racines = racines;
+        this.#fruit = fruit;
+        this.#branches = branches;
+        this.#saison = saison;
+
+    }
+
+    get nom() {
+        return this.#nom;
+    }
+
+    get hauteur() {
+        return this.#hauteur;
+    }
+
+    get feuilles() {
+        return this.#feuilles;
+    }
+
+    get couleurFeuilles() {
+        return this.#couleurFeuilles;
+    }
+
+    get racines() {
+        return this.#racines;
+    }
+
+    get fruit() {
+        return this.#fruit;
+    }
+
+    get branches() {
+        return this.#branches;
+    }
+
+    get saison() {
+        return this.#saison;
+    }
+
+    toString() {
+        return `L\'arbre ${this.#nom} fait ${this.#hauteur} de hauteur !`;
+    }
 }
+
