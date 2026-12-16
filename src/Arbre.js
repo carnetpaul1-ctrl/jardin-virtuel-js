@@ -63,12 +63,21 @@ export default class Arbre {
         return this.#saison;
     }
         
-        pousser() {
+    pousser() {
+        if (this.#hauteur < this.#hauteurMax) {
             this.#hauteur += 5;
-            if (this.#hauteur > this.#hauteurMax) {
-                this.#hauteur = this.#hauteurMax;
-            }
-}
+        }
+        this.#hauteur = Math.min(this.#hauteur, this.#hauteurMax);
+    }
+
+    couper() {
+        if (this.#hauteur > 0) {
+            this.#hauteur -= 5;
+        }
+        this.#hauteur = Math.max(this.#hauteur, 0);
+    }
+
+
 
     toString() {
         return `L\'arbre ${this.#nom} fait ${this.#hauteur} de hauteur !`;
