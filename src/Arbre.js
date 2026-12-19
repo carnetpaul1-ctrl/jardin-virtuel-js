@@ -5,9 +5,9 @@ export default class Arbre {
     #hauteurMax;
     #feuilles;
     #feuillesMax;
-    #couleurFeuilles; 
+    #couleurFeuilles;
     #racines;
-    #fruit; 
+    #fruit;
     #branches;
     #saison;
 
@@ -15,7 +15,7 @@ export default class Arbre {
     static SAISONS = ["Printemps", "Eté", "Automne", "Hiver"];
 
     // 3. Le constructeur, appelé à chaque « new Arbre(...) », il comprend les paramètres par défaut
-    constructor(nom = "", hauteur = 1, couleurFeuilles = "", feuilles = 1, racines = "", fruit = "", branches = 0, hauteurMax = 100, feuillesMax = 500, saison = "Printemps") {   
+    constructor(nom = "", hauteur = 1, couleurFeuilles = "", feuilles = 1, racines = 10, fruit = "", branches = 0, hauteurMax = 100, feuillesMax = 500, saison = "Printemps") {
 
         // 4. On range chaque paramètre dans son champ privé    
         this.#nom = nom;
@@ -62,8 +62,8 @@ export default class Arbre {
     get saison() {
         return this.#saison;
     }
-    
-    
+
+
 
 
     pousser() {
@@ -95,17 +95,34 @@ export default class Arbre {
     }
 
     vieSaison() {
-    if (["Printemps", "Eté"].includes(this.#saison)) { 
-        this.genererFeuilles();
-        this.pousser();
+        if (["Printemps", "Eté"].includes(this.#saison)) {
+            this.genererFeuilles();
+            this.pousser();
+        }
+        else {
+            this.couper();
+            this.perdreFeuille();
+        }
     }
-    else {
-        this.couper();
-        this.perdreFeuille();
-    }
+
+    saisonSuivante() {
+        // 1. Trouver la position de la saison actuelle dans la liste
+        const position = Arbre.SAISONS.indexOf(this.#saison);
+
+        // 2. Calculer la position suivante (après Hiver, on revient à 0)
+        const suivante = (position + 1) % Arbre.SAISONS.length;
+
+        // 3. Ranger la nouvelle saison dans l'arbre
+        this.#saison = Arbre.SAISONS[suivante];
+
+        // 4. Si on revient au Printemps, un cycle est terminé : les racines poussent
+        if (suivante === 0) {
+            this.#racines += 10;
+        }
     }
 
     toString() {
         return `L\'arbre ${this.#nom} fait ${this.#hauteur} de hauteur !`;
     }
 }
+
