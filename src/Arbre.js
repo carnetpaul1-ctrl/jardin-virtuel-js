@@ -11,7 +11,7 @@ export default class Arbre {
     #branches;
     #saison;
 
-    // 2. Une donnée partagée par TOUS les arbres
+    // 2. Une donnée partagée par TOUS les arbres 
     static SAISONS = ["Printemps", "Eté", "Automne", "Hiver"];
 
     // 3. Le constructeur, appelé à chaque « new Arbre(...) », il comprend les paramètres par défaut
@@ -62,7 +62,10 @@ export default class Arbre {
     get saison() {
         return this.#saison;
     }
-        
+    
+    
+
+
     pousser() {
         if (this.#hauteur < this.#hauteurMax) {
             this.#hauteur += 5;
@@ -77,7 +80,30 @@ export default class Arbre {
         this.#hauteur = Math.max(this.#hauteur, 0);
     }
 
+    genererFeuilles() {
+        if (this.#feuilles < this.#feuillesMax) {
+            this.#feuilles += 50;
+        }
+        this.#feuilles = Math.min(this.#feuilles, this.#feuillesMax);
+    }
 
+    perdreFeuille() {
+        if (this.#feuilles > 0) {
+            this.#feuilles -= 50;
+        }
+        this.#feuilles = Math.max(this.#feuilles, 0);
+    }
+
+    vieSaison() {
+    if (["Printemps", "Eté"].includes(this.#saison)) { 
+        this.genererFeuilles();
+        this.pousser();
+    }
+    else {
+        this.couper();
+        this.perdreFeuille();
+    }
+    }
 
     toString() {
         return `L\'arbre ${this.#nom} fait ${this.#hauteur} de hauteur !`;
