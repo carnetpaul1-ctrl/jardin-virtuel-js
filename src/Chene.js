@@ -1,12 +1,11 @@
 import Arbre from "./Arbre.js";
 
-// Propriété propre au Chene
+// Un chêne est un arbre qui produit des glands
 export default class Chene extends Arbre {
-    #glands;
+    #glands;   
 
-
-    //appelle le constructeur Arbre
-    constructor(nom = "Chene", fruits = "glands") {
+    // Appelle le constructeur d'Arbre avec les valeurs d'un chêne
+    constructor(nom = "Chêne", hauteur = 50) {
         super(nom, hauteur, "Vert", 1, 10, "glands", 0, 200, 500, "Printemps");
         this.#glands = 0;
     }
