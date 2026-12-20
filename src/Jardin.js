@@ -6,7 +6,7 @@ export default class Jardin {
 
     // Ajoute un arbre au jardin
     planter(arbre) {
-        this.#arbres.planter(arbre);
+        this.#arbres.push(arbre);
     }
 
     // Donne accès à la liste des arbres

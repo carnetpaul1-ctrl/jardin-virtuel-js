@@ -20,6 +20,11 @@ export default class Chene extends Arbre {
         }
     }
 
+    vieSaison() {
+        super.vieSaison();
+        this.produireGlands();
+    }
+
     toString() {
         return `${super.toString()} Il porte ${this.#glands} glands.`;
     }
