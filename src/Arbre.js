@@ -124,5 +124,25 @@ export default class Arbre {
     toString() {
         return `L\'arbre ${this.#nom} fait ${this.#hauteur} de hauteur !`;
     }
+
+    toJSON() {
+        return {
+            type: "Arbre",
+            nom: this.#nom,
+            hauteur: this.#hauteur,
+            couleurFeuilles: this.#couleurFeuilles,
+            feuilles: this.#feuilles,
+            racines: this.#racines,
+            fruit: this.#fruit,
+            branches: this.#branches,
+            hauteurMax: this.#hauteurMax,
+            feuillesMax: this.#feuillesMax,
+            saison: this.#saison
+            
+
+            // valable pour TOUS les champs privés
+        };
+    }
 }
+
 

@@ -28,6 +28,14 @@ export default class Chene extends Arbre {
     toString() {
         return `${super.toString()} Il porte ${this.#glands} glands.`;
     }
+
+    toJSON() {
+        return {
+            ...super.toJSON(),   // tout ce que sauvegarde un arbre
+            type: "Chene",       // on remplace le type
+            glands: this.#glands  // ajout de ce qui est propre au chêne
+        };
+    }
 }
 
 
