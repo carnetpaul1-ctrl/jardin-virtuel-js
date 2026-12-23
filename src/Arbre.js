@@ -31,6 +31,23 @@ export default class Arbre {
 
     }
 
+    // Recrée un vrai Arbre à partir des données lues dans le fichier JSON
+    static fromJSON(d) {
+        return new Arbre(
+            d.nom,
+            d.hauteur,
+            d.couleurFeuilles,
+            d.feuilles,
+            d.racines,
+            d.fruit,
+            d.branches,
+            d.hauteurMax,
+            d.feuillesMax,
+            d.saison
+        );
+    }
+
+
     get nom() {
         return this.#nom;
     }
@@ -138,7 +155,7 @@ export default class Arbre {
             hauteurMax: this.#hauteurMax,
             feuillesMax: this.#feuillesMax,
             saison: this.#saison
-            
+
 
             // valable pour TOUS les champs privés
         };

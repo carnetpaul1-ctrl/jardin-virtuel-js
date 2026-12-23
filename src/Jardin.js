@@ -1,5 +1,6 @@
 import Arbre from "./Arbre.js";
 import Chene from "./Chene.js";
+import fs from "node:fs";
 
 export default class Jardin {
     #arbres = [];   // au départ, le jardin est vide
