@@ -4,10 +4,22 @@ import Arbre from "./Arbre.js";
 export default class Chene extends Arbre {
     #glands;
 
-    // Appelle le constructeur d'Arbre avec les valeurs d'un chêne
-    constructor(nom = "Chêne", hauteur = 50) {
-        super(nom, hauteur, "Vert", 1, 10, "glands", 0, 200, 500, "Printemps");
-        this.#glands = 0;
+    constructor(nom = "Chêne", hauteur = 50, feuilles = 1, racines = 10, branches = 0, saison = "Printemps", glands = 0) {
+        super(nom, hauteur, "Vert", feuilles, racines, "glands", branches, 200, 500, saison);
+        this.#glands = glands;
+    }
+
+    // Recrée un vrai Chene à partir des données lues dans le fichier JSON
+    static fromJSON(d) {
+        return new Chene(
+            d.nom,
+            d.hauteur,
+            d.feuilles,
+            d.racines,
+            d.branches,
+            d.saison,
+            d.glands
+        );
     }
 
     get glands() {
