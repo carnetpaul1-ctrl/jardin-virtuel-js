@@ -46,4 +46,12 @@ export default class Jardin {
             }
         }
     }
+
+    // Rase le jardin : vide la liste et supprime la sauvegarde
+    raser(chemin = "sauvegarde.json") {
+        this.#arbres = [];
+        if (fs.existsSync(chemin)) {
+            fs.unlinkSync(chemin);
+        }
+    }
 }
