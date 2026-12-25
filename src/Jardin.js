@@ -22,4 +22,28 @@ export default class Jardin {
             arbre.saisonSuivante();       // passer à la saison suivante
         }
     }
+
+    // Écrit tous les arbres du jardin dans un fichier JSON
+    sauvegarder(chemin = "sauvegarde.json") {
+        const texte = JSON.stringify(this.#arbres, null, 2);
+        fs.writeFileSync(chemin, texte, "utf-8");
+    }
+
+    // Recharge les arbres depuis le fichier JSON
+    charger(chemin = "sauvegarde.json") {
+        if (!fs.existsSync(chemin)) {
+            return;   // pas de sauvegarde : on garde le jardin vide
+        }
+        const texte = fs.readFileSync(chemin, "utf-8");
+        const donnees = JSON.parse(texte);
+
+        this.#arbres = [];   // on vide le jardin avant de le remplir
+        for (const d of donnees) {
+            if (d.type === "Chene") {
+                this.planter(Chene.fromJSON(d));
+            } else {
+                this.planter(Arbre.fromJSON(d));
+            }
+        }
+    }
 }
