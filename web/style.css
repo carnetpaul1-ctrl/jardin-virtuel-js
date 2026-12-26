@@ -1,0 +1,135 @@
+/* ===== Les couleurs et polices du thème Néon menthe ===== */
+:root {
+    --bg-deep: #010b08;
+    --bg-mid: #061b14;
+    --bg-glow: #1a4a38;
+    --surface: rgba(10, 36, 28, 0.55);
+    --surface-border: rgba(174, 245, 204, 0.14);
+    --neon: #aef5cc;
+    --neon-soft: rgba(174, 245, 204, 0.35);
+    --amber: #e8c27a;
+    --text: #d8efe4;
+    --text-dim: #8fb3a3;
+    --radius: 14px;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+/* ===== La page entière ===== */
+body {
+    margin: 0;
+    /* supprime la marge blanche par défaut */
+    min-height: 100vh;
+    /* la page occupe au moins toute la hauteur de l'écran */
+    background: radial-gradient(circle at top, var(--bg-glow), var(--bg-mid) 40%, var(--bg-deep));
+    color: var(--text);
+    font-family: var(--font);
+    display: flex;
+    /* organise header, main et footer en colonne */
+    flex-direction: column;
+}
+
+/* ===== Le titre ===== */
+h1 {
+    color: var(--neon);
+    text-align: center;
+    font-size: 2.2rem;
+    margin: 2rem 0 0.5rem;
+    text-shadow: 0 0 14px var(--neon-soft);
+    /* la lueur néon */
+}
+
+/* ===== Le contenu principal ===== */
+main {
+    flex: 1;
+    /* prend toute la place disponible : le footer reste en bas */
+    width: 100%;
+    max-width: 900px;
+    /* pas plus large que 900 px */
+    margin: 0 auto;
+    /* centré horizontalement */
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+/* ===== La ligne de la saison ===== */
+#saison {
+    text-align: center;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    /* police « code », clin d'œil développeur */
+    margin-bottom: 1.5rem;
+}
+
+/* ===== La rangée de boutons ===== */
+.actions {
+    display: flex;
+    justify-content: center;
+    /* boutons centrés */
+    flex-wrap: wrap;
+    /* passent à la ligne sur petit écran */
+    gap: 12px;
+    /* espace entre les boutons */
+    margin-bottom: 1.5rem;
+}
+
+/* ===== Les boutons ===== */
+button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+    padding: 0.7rem 1.3rem;
+    font-family: var(--font);
+    font-size: 1rem;
+    cursor: pointer;
+    /* curseur « main » au survol */
+    transition: border-color 0.2s, box-shadow 0.2s;
+    /* animation douce */
+}
+
+button:hover {
+    border-color: var(--neon);
+    box-shadow: 0 0 12px var(--neon-soft);
+    /* le bouton s'illumine */
+}
+
+/* Le bouton « Raser » en ambre, pour signaler une action à risque */
+#btn-raser:hover {
+    border-color: var(--amber);
+    box-shadow: 0 0 12px rgba(232, 194, 122, 0.35);
+}
+
+/* ===== La zone du jardin ===== */
+#jardin {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+    min-height: 320px;
+    padding: 1.5rem;
+    display: flex;
+    /* les arbres seront alignés côte à côte */
+    align-items: flex-end;
+    /* posés « sur le sol », en bas de la zone */
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+/* ===== Le pied de page ===== */
+footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    padding: 2rem 1rem;
+}
+
+footer a {
+    color: var(--neon);
+    text-decoration: none;
+    /* supprime le soulignement */
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
